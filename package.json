@@ -1,7 +1,7 @@
 {
-  "name": "specrec-ts",
-  "version": "1.0.1",
-  "description": "Turn untestable legacy code into comprehensive test suites in minutes - TypeScript implementation of SpecRec",
+  "name": "objectfactory",
+  "version": "1.0.0",
+  "description": "Lightweight dependency injection for legacy code. Replace 'new' with testable factories without major refactoring - TypeScript implementation",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
@@ -28,13 +28,13 @@
   ],
   "author": "Ivett Ordog",
   "license": "PolyForm-Noncommercial-1.0.0",
-  "homepage": "https://github.com/devill/specrec-ts#readme",
+  "homepage": "https://github.com/devill/objectfactory-ts#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/devill/specrec-ts.git"
+    "url": "git+https://github.com/devill/objectfactory-ts.git"
   },
   "bugs": {
-    "url": "https://github.com/devill/specrec-ts/issues"
+    "url": "https://github.com/devill/objectfactory-ts/issues"
   },
   "engines": {
     "node": ">=14.0.0"

@@ -1,44 +1,45 @@
-# SpecRec for TypeScript
+# ObjectFactory for TypeScript
 
-**Turn untestable legacy code into comprehensive test suites in minutes**
+**Lightweight dependency injection for legacy code. Replace 'new' with testable factories without major refactoring.**
 
-## Introduction: From Legacy Code to Tests in 3 Steps
+## Introduction
 
-SpecRec helps you test legacy code by recording real method calls and replaying them as test doubles. Here's the complete workflow:
+ObjectFactory helps you make legacy code testable by replacing direct instantiation (`new`) with controllable factory functions. This enables dependency injection without requiring major architectural changes.
 
-### Step 1: Break Dependencies with create()
+### Quick Example
 
-Replace direct instantiation (`new`) with `create()` to make dependencies controllable:
+Replace direct instantiation with `create()` to make dependencies controllable:
 
 ```typescript
 // Before: Hard dependency
 const emailService = new EmailService(connectionString);
 
 // After: Testable dependency
-import { create } from 'specrec-ts';
+import { create } from 'objectfactory';
 const emailService = create(EmailService)(connectionString);
 ```
 
-### Step 2: Write a Test (Coming Soon)
+Now you can inject test doubles in your tests without changing production code:
 
-*Note: Context API and automatic recording/verification are planned features. Currently, you can use manual test doubles with ObjectFactory.*
+```typescript
+import { setOne } from 'objectfactory';
 
-### Step 3: Run Test and Fill Return Values (Coming Soon)
-
-*Note: Automatic specification generation and Parrot replay are planned features.*
+setOne(EmailService, mockEmailService);
+// Next create(EmailService)() call returns mockEmailService
+```
 
 ## Installation
 
-Add to your test project:
+Add to your project:
 
 ```bash
-npm install specrec-ts
+npm install objectfactory
 ```
 
 Or with yarn:
 
 ```bash
-yarn add specrec-ts
+yarn add objectfactory
 ```
 
 ## Core Components
@@ -64,7 +65,7 @@ class UserService {
 }
 
 // Testable code using ObjectFactory
-import { create } from 'specrec-ts';
+import { create } from 'objectfactory';
 
 class UserService {
   processUser(id: number) {
@@ -78,7 +79,7 @@ class UserService {
 #### In Tests
 
 ```typescript
-import { setOne, clearAll } from 'specrec-ts';
+import { setOne, clearAll } from 'objectfactory';
 
 describe('UserService', () => {
   afterEach(() => {
@@ -107,7 +108,7 @@ describe('UserService', () => {
 Use `setOne` for single-use mocks or `setAlways` for persistent test doubles:
 
 ```typescript
-import { ObjectFactory, setOne, setAlways } from 'specrec-ts';
+import { ObjectFactory, setOne, setAlways } from 'objectfactory';
 
 // Single-use test double (consumed after first use)
 setOne(EmailService, mockEmailService);
@@ -127,7 +128,7 @@ const service2 = create(MyService)(); // Returns alwaysService
 For more control, use ObjectFactory instances:
 
 ```typescript
-import { ObjectFactory } from 'specrec-ts';
+import { ObjectFactory } from 'objectfactory';
 
 describe('MyService', () => {
   let factory: ObjectFactory;
@@ -160,7 +161,7 @@ describe('MyService', () => {
 Use the global singleton for convenience:
 
 ```typescript
-import { create, setOne, setAlways, clearAll } from 'specrec-ts';
+import { create, setOne, setAlways, clearAll } from 'objectfactory';
 
 // All functions use the global singleton
 setAlways(EmailService, mockEmailService);
@@ -179,7 +180,7 @@ afterEach(() => {
 Implement `IConstructorCalledWith` to receive parameter information:
 
 ```typescript
-import { IConstructorCalledWith, ConstructorParameterInfo } from 'specrec-ts';
+import { IConstructorCalledWith, ConstructorParameterInfo } from 'objectfactory';
 
 class TrackedService implements IConstructorCalledWith {
   constructor(
@@ -241,7 +242,7 @@ class OrderProcessor {
 
 ### After (Using ObjectFactory)
 ```typescript
-import { create } from 'specrec-ts';
+import { create } from 'objectfactory';
 
 class OrderProcessor {
   processOrder(orderId: string) {
@@ -258,7 +259,7 @@ class OrderProcessor {
 
 ### In Tests
 ```typescript
-import { setOne, clearAll } from 'specrec-ts';
+import { setOne, clearAll } from 'objectfactory';
 
 describe('OrderProcessor', () => {
   afterEach(() => clearAll());
