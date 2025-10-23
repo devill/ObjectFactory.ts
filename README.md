@@ -1,4 +1,4 @@
-# ObjectFactory for TypeScript
+# Global Object Factory for TypeScript
 
 **Lightweight dependency injection for legacy code. Replace 'new' with testable factories without major refactoring.**
 
@@ -15,14 +15,14 @@ Replace direct instantiation with `create()` to make dependencies controllable:
 const emailService = new EmailService(connectionString);
 
 // After: Testable dependency
-import { create } from 'objectfactory';
+import { create } from 'global-object-factory';
 const emailService = create(EmailService)(connectionString);
 ```
 
 Now you can inject test doubles in your tests without changing production code:
 
 ```typescript
-import { setOne } from 'objectfactory';
+import { setOne } from 'global-object-factory';
 
 setOne(EmailService, mockEmailService);
 // Next create(EmailService)() call returns mockEmailService
@@ -33,18 +33,18 @@ setOne(EmailService, mockEmailService);
 Add to your project:
 
 ```bash
-npm install objectfactory
+npm install global-object-factory
 ```
 
 Or with yarn:
 
 ```bash
-yarn add objectfactory
+yarn add global-object-factory
 ```
 
 ## Core Components
 
-### ObjectFactory: Making Dependencies Testable
+### Global Object Factory: Making Dependencies Testable
 
 **Use Case:** Your legacy code creates dependencies with `new`, making it impossible to inject test doubles.
 
@@ -64,8 +64,8 @@ class UserService {
   }
 }
 
-// Testable code using ObjectFactory
-import { create } from 'objectfactory';
+// Testable code using Global Object Factory
+import { create } from 'global-object-factory';
 
 class UserService {
   processUser(id: number) {
@@ -79,7 +79,7 @@ class UserService {
 #### In Tests
 
 ```typescript
-import { setOne, clearAll } from 'objectfactory';
+import { setOne, clearAll } from 'global-object-factory';
 
 describe('UserService', () => {
   afterEach(() => {
@@ -108,7 +108,7 @@ describe('UserService', () => {
 Use `setOne` for single-use mocks or `setAlways` for persistent test doubles:
 
 ```typescript
-import { ObjectFactory, setOne, setAlways } from 'objectfactory';
+import { ObjectFactory, setOne, setAlways } from 'global-object-factory';
 
 // Single-use test double (consumed after first use)
 setOne(EmailService, mockEmailService);
@@ -128,7 +128,7 @@ const service2 = create(MyService)(); // Returns alwaysService
 For more control, use ObjectFactory instances:
 
 ```typescript
-import { ObjectFactory } from 'objectfactory';
+import { ObjectFactory } from 'global-object-factory';
 
 describe('MyService', () => {
   let factory: ObjectFactory;
@@ -161,7 +161,7 @@ describe('MyService', () => {
 Use the global singleton for convenience:
 
 ```typescript
-import { create, setOne, setAlways, clearAll } from 'objectfactory';
+import { create, setOne, setAlways, clearAll } from 'global-object-factory';
 
 // All functions use the global singleton
 setAlways(EmailService, mockEmailService);
@@ -180,7 +180,7 @@ afterEach(() => {
 Implement `IConstructorCalledWith` to receive parameter information:
 
 ```typescript
-import { IConstructorCalledWith, ConstructorParameterInfo } from 'objectfactory';
+import { IConstructorCalledWith, ConstructorParameterInfo } from 'global-object-factory';
 
 class TrackedService implements IConstructorCalledWith {
   constructor(
@@ -240,9 +240,9 @@ class OrderProcessor {
 }
 ```
 
-### After (Using ObjectFactory)
+### After (Using Global Object Factory)
 ```typescript
-import { create } from 'objectfactory';
+import { create } from 'global-object-factory';
 
 class OrderProcessor {
   processOrder(orderId: string) {
@@ -259,7 +259,7 @@ class OrderProcessor {
 
 ### In Tests
 ```typescript
-import { setOne, clearAll } from 'objectfactory';
+import { setOne, clearAll } from 'global-object-factory';
 
 describe('OrderProcessor', () => {
   afterEach(() => clearAll());

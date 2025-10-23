@@ -1,7 +1,7 @@
 {
-  "name": "objectfactory",
+  "name": "global-object-factory",
   "version": "1.0.0",
-  "description": "Lightweight dependency injection for legacy code. Replace 'new' with testable factories without major refactoring - TypeScript implementation",
+  "description": "Global Object Factory for TypeScript - Lightweight dependency injection for legacy code",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
@@ -28,13 +28,13 @@
   ],
   "author": "Ivett Ordog",
   "license": "PolyForm-Noncommercial-1.0.0",
-  "homepage": "https://github.com/devill/objectfactory-ts#readme",
+  "homepage": "https://github.com/devill/global-object-factory-ts#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/devill/objectfactory-ts.git"
+    "url": "git+https://github.com/devill/global-object-factory-ts.git"
   },
   "bugs": {
-    "url": "https://github.com/devill/objectfactory-ts/issues"
+    "url": "https://github.com/devill/global-object-factory-ts/issues"
   },
   "engines": {
     "node": ">=14.0.0"
